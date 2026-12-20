@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   PHARMAOS PRESCRIPTION PRINT
+========================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #prescription-print,
+  #prescription-print * {
+    visibility: visible;
+  }
+
+  #prescription-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  #prescription-print section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  #prescription-print table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  #prescription-print th,
+  #prescription-print td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 8px;
+    color: #111827 !important;
+  }
+
+  #prescription-print thead {
+    display: table-header-group;
+  }
+
+  #prescription-print tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #prescription-print .bg-emerald-50 {
+    background: #ecfdf5 !important;
+  }
+
+  #prescription-print .text-emerald-800 {
+    color: #065f46 !important;
+  }
+
+  #prescription-print .text-slate-900 {
+    color: #0f172a !important;
+  }
+}
